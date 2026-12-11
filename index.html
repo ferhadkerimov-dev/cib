@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Pul Yığımı İdarəetmə Paneli</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 20px 16px 24px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .header-title h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-title p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-whatsapp {
+      background-color: #22c55e;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #16a34a;
+    }
+
+    .btn-glass {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-glass:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Progress Bar in Header */
+    .overall-progress {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #4ade80;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stat-card.highlight-dec {
+      border-left: 4px solid var(--warning);
+    }
+
+    .stat-card.highlight-collected {
+      border-left: 4px solid var(--success);
+    }
+
+    /* Controls Bar */
+    .controls-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-add-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Person Cards */
+    .people-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .person-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 15px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .person-card.status-full {
+      border-left: 5px solid var(--success);
+    }
+
+    .person-card.status-partial {
+      border-left: 5px solid var(--warning);
+    }
+
+    .person-card.status-none {
+      border-left: 5px solid var(--danger);
+    }
+
+    .person-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .person-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .person-index {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .person-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .person-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .badge-full {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-partial {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .badge-none {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .person-amounts {
+      text-align: right;
+    }
+
+    .paid-amount {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--success);
+    }
+
+    .rem-amount {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Payment Toggle Grid */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .payment-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .pay-toggle {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .pay-toggle:hover {
+      border-color: #cbd5e1;
+    }
+
+    .pay-toggle.paid {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .pay-toggle-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .pay-toggle.paid .pay-toggle-top {
+      color: #15803d;
+    }
+
+    .pay-toggle-amount {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pay-toggle.paid .pay-toggle-amount {
+      color: #166534;
+    }
+
+    /* Card Footer Actions */
+    .person-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn-full-pay {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-full-pay.is-full {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .btn-delete {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    .btn-delete:hover {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Bottom Utility Bar */
+    .utility-bar {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .utility-bar span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .utility-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      padding: 7px 11px;
+    }
+
+    .btn-outline:hover {
+      background: #e2e8f0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="header-title">
+          <h1>Pul Yığımı Paneli</h1>
+          <p>Dekabr (65 ₼) • Fevral (60 ₼) • Mart (60 ₼) — Cəmi: 185 ₼ / nəfər</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-whatsapp" onclick="copyWhatsAppReport()">
+            <span>📋 WhatsApp Hesabatı</span>
+          </button>
+          <button class="btn btn-glass" onclick="openAddModal()">
+            <span>+ Yeni Ad</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overall-progress">
+        <div class="progress-labels">
+          <span id="progressText">Yığılan: 0 ₼ / 2 590 ₼</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary Stats -->
+    <section class="stats-grid">
+      <div class="stat-card highlight-collected">
+        <div class="stat-label">Ümumi Yığılan</div>
+        <div class="stat-value" id="statCollected">0 ₼</div>
+        <div class="stat-sub" id="statTarget">Hədəf: 2 590 ₼</div>
+      </div>
+
+      <div class="stat-card highlight-dec">
+        <div class="stat-label">Dekabr Qalığı</div>
+        <div class="stat-value" id="statDecRemaining" style="color: var(--warning);">0 ₼</div>
+        <div class="stat-sub" id="statDecSub">Dekabr hədəfi: 910 ₼</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Ümumi Qalıq</div>
+        <div class="stat-value" id="statTotalRemaining">0 ₼</div>
+        <div class="stat-sub">Bütün aylar üzrə</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Tam Ödəyənlər</div>
+        <div class="stat-value" id="statFullCount">0 / 14</div>
+        <div class="stat-sub">185 ₼ birdəfəlik/tam</div>
+      </div>
+    </section>
+
+    <!-- Search & Filter -->
+    <section class="controls-card">
+      <div class="search-add-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Ad axtar (məs: Elvin, Tuncay...)"
+          oninput="render()"
+        />
+        <button class="btn btn-primary" onclick="openAddModal()">+ Əlavə et</button>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab-btn active" data-filter="all" onclick="setFilter('all')">Hamısı (14)</button>
+        <button class="tab-btn" data-filter="dec_due" onclick="setFilter('dec_due')">Dekabr borcu olanlar</button>
+        <button class="tab-btn" data-filter="partial" onclick="setFilter('partial')">Qismən ödəyənlər</button>
+        <button class="tab-btn" data-filter="none" onclick="setFilter('none')">Ödəməyənlər</button>
+        <button class="tab-btn" data-filter="full" onclick="setFilter('full')">Tam ödəyənlər</button>
+      </div>
+    </section>
+
+    <!-- List of People -->
+    <section class="people-list" id="peopleList"></section>
+
+    <!-- Backup & Reset Utilities -->
+    <section class="utility-bar">
+      <span>Məlumatlar avtomatik bu cihazın yaddaşında saxlanılır.</span>
+      <div class="utility-btns">
+        <button class="btn btn-outline" onclick="exportBackup()">⬇️ Yedək yüklə (JSON)</button>
+        <button class="btn btn-outline" onclick="triggerImport()">⬆️ Yedəkdən bərpa et</button>
+        <button class="btn btn-outline" onclick="resetToDefault()" style="color: var(--danger);">↺ İlkin siyahıya qaytar</button>
+        <input type="file" id="importFile" accept=".json" style="display: none" onchange="importBackup(event)" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Person Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-box">
+      <h3>Yeni Şəxs Əlavə Et</h3>
+      <div class="form-group">
+        <label for="newName">Ad (və ya Soyad)</label>
+        <input type="text" id="newName" placeholder="Məs: Kamran" />
+      </div>
+      <div class="form-group">
+        <label for="newInitialStatus">İlkin ödəniş statusu</label>
+        <select id="newInitialStatus">
+          <option value="none">Ödənməyib (0 ₼)</option>
+          <option value="dec25">Dekabr ilkin 25 ₼ ödənib</option>
+          <option value="dec65">Dekabr tam 65 ₼ ödənib</option>
+          <option value="full">Birdəfəlik tam 185 ₼ ödənib</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeAddModal()">Ləğv et</button>
+        <button class="btn btn-primary" onclick="addPerson()">Əlavə et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Preview Modal -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal-box">
+      <h3>WhatsApp Hesabatı Hazırdır</h3>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">
+        Mətn buferə kopyalandı. Birbaşa WhatsApp qrupuna yapışdıra (Paste) bilərsiniz:
+      </p>
+      <div class="form-group">
+        <textarea id="reportText" rows="11" readonly style="font-size: 0.82rem; background: var(--surface-alt);"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeReportModal()">Bağla</button>
+        <button class="btn btn-whatsapp" onclick="copyReportAgain()">Yenidən Kopyala</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Yadda saxlanıldı</div>
+
+  <script>
+    const STORAGE_KEY = "pul_yigimi_data_v1";
+
+    const DEFAULT_PEOPLE = [
+      { id: 1, name: "Elvin", dec25: false, dec40: false, feb60: false, mar60: false },
+      { id: 2, name: "Toğrul", dec25: false, dec40: false, feb60: false, mar60: false },
+      { id: 3, name: "Nihad", dec25: false, dec40: false, feb60: false, mar60: false },
+      { id: 4, name: "Rəvan", dec25: false, dec40: false, feb60: false, mar60: false },
+      { id: 5, name: "Tuncay", dec25: true, dec40: false, feb60: false, mar60: false },
+      { id: 6, name: "Səidə", dec25: true, dec40: false, feb60: false, mar60: false },
+      { id: 7, name: "Məcnun", dec25: true, dec40: false, feb60: false, mar60: false },
+      { id: 8, name: "Sona", dec25: true, dec40: false, feb60: false, mar60: false },
+      { id: 9, name: "Günel", dec25: true, dec40: false, feb60: false, mar60: false },
+      { id: 10, name: "Nicat", dec25: true, dec40: false, feb60: false, mar60: false },
+      { id: 11, name: "Fərhad", dec25: true, dec40: false, feb60: false, mar60: false },
+      { id: 12, name: "İnci", dec25: true, dec40: false, feb60: false, mar60: false },
+      { id: 13, name: "Həmid", dec25: true, dec40: false, feb60: false, mar60: false },
+      { id: 14, name: "Rəşad", dec25: true, dec40: false, feb60: false, mar60: false }
+    ];
+
+    let people = loadData();
+    let currentFilter = "all";
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {
+        console.error("Yaddaş oxunmadı:", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_PEOPLE));
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(people));
+      } catch (e) {
+        console.error("Yaddaşa yazılmadı:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function getPersonPaid(p) {
+      return (p.dec25 ? 25 : 0) + (p.dec40 ? 40 : 0) + (p.feb60 ? 60 : 0) + (p.mar60 ? 60 : 0);
+    }
+
+    function getPersonDecRemaining(p) {
+      return (p.dec25 ? 0 : 25) + (p.dec40 ? 0 : 40);
+    }
+
+    function togglePayment(id, field) {
+      const p = people.find(item => item.id === id);
+      if (!p) return;
+      p[field] = !p[field];
+      saveData();
+      render();
+      showToast(`${p.name}: yeniləndi`);
+    }
+
+    function toggleFullPayment(id) {
+      const p = people.find(item => item.id === id);
+      if (!p) return;
+      const isCurrentlyFull = p.dec25 && p.dec40 && p.feb60 && p.mar60;
+      const targetState = !isCurrentlyFull;
+      p.dec25 = targetState;
+      p.dec40 = targetState;
+      p.feb60 = targetState;
+      p.mar60 = targetState;
+      saveData();
+      render();
+      showToast(targetState ? `${p.name}: Tam 185 ₼ ödənildi` : `${p.name}: Ödənişlər sıfırlandı`);
+    }
+
+    function deletePerson(id) {
+      const p = people.find(item => item.id === id);
+      if (!p) return;
+      if (!confirm(`"${p.name}" siyahıdan silinsin?`)) return;
+      people = people.filter(item => item.id !== id);
+      saveData();
+      render();
+      showToast(`${p.name} silindi`);
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      render();
+    }
+
+    function formatMoney(val) {
+      return val.toLocaleString("az-AZ") + " ₼";
+    }
+
+    function render() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      // Calculate totals
+      const count = people.length;
+      const totalTarget = count * 185;
+      const decTarget = count * 65;
+
+      let totalCollected = 0;
+      let decRemaining = 0;
+      let fullCount = 0;
+      let partialCount = 0;
+      let noneCount = 0;
+      let decDueCount = 0;
+
+      people.forEach(p => {
+        const paid = getPersonPaid(p);
+        const decRem = getPersonDecRemaining(p);
+        totalCollected += paid;
+        decRemaining += decRem;
+        if (decRem > 0) decDueCount++;
+        if (paid === 185) fullCount++;
+        else if (paid > 0) partialCount++;
+        else noneCount++;
+      });
+
+      const totalRemaining = totalTarget - totalCollected;
+      const percent = totalTarget > 0 ? Math.round((totalCollected / totalTarget) * 100) : 0;
+
+      // Update header & stats
+      document.getElementById("progressText").textContent = `Yığılan: ${formatMoney(totalCollected)} / ${formatMoney(totalTarget)}`;
+      document.getElementById("progressPercent").textContent = `${percent}%`;
+      document.getElementById("progressBar").style.width = `${percent}%`;
+
+      document.getElementById("statCollected").textContent = formatMoney(totalCollected);
+      document.getElementById("statTarget").textContent = `Hədəf: ${formatMoney(totalTarget)}`;
+      document.getElementById("statDecRemaining").textContent = formatMoney(decRemaining);
+      document.getElementById("statDecSub").textContent = `Dekabr hədəfi: ${formatMoney(decTarget)}`;
+      document.getElementById("statTotalRemaining").textContent = formatMoney(totalRemaining);
+      document.getElementById("statFullCount").textContent = `${fullCount} / ${count}`;
+
+      // Update tab counts
+      const tabs = document.querySelectorAll(".tab-btn");
+      tabs.forEach(tab => {
+        const f = tab.dataset.filter;
+        if (f === "all") tab.textContent = `Hamısı (${count})`;
+        if (f === "dec_due") tab.textContent = `Dekabr borcu (${decDueCount})`;
+        if (f === "partial") tab.textContent = `Qismən (${partialCount})`;
+        if (f === "none") tab.textContent = `Ödəməyənlər (${noneCount})`;
+        if (f === "full") tab.textContent = `Tam (${fullCount})`;
+      });
+
+      // Filter list
+      const filtered = people.filter((p, idx) => {
+        const matchesQuery = p.name.toLowerCase().includes(query);
+        if (!matchesQuery) return false;
+
+        const paid = getPersonPaid(p);
+        const decRem = getPersonDecRemaining(p);
+
+        if (currentFilter === "dec_due") return decRem > 0;
+        if (currentFilter === "partial") return paid > 0 && paid < 185;
+        if (currentFilter === "none") return paid === 0;
+        if (currentFilter === "full") return paid === 185;
+        return true;
+      });
+
+      const listEl = document.getElementById("peopleList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Bu filtr üzrə nəticə tapılmadı.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const originalIndex = people.findIndex(item => item.id === p.id) + 1;
+        const paid = getPersonPaid(p);
+        const rem = 185 - paid;
+        const decRem = getPersonDecRemaining(p);
+
+        let statusClass = "status-none";
+        let badgeClass = "badge-none";
+        let badgeText = "Ödənməyib";
+
+        if (paid === 185) {
+          statusClass = "status-full";
+          badgeClass = "badge-full";
+          badgeText = "Tam ödənilib ✓";
+        } else if (paid > 0) {
+          statusClass = "status-partial";
+          badgeClass = "badge-partial";
+          badgeText = decRem > 0 ? `Dekabrdan ${decRem} ₼ qalıb` : "Dekabr tam ödənilib";
+        } else {
+          badgeText = "Dekabrdan 65 ₼ qalıb";
+        }
+
+        const isFull = paid === 185;
+
+        return `
+          <article class="person-card ${statusClass}">
+            <div class="person-header">
+              <div class="person-info">
+                <div class="person-index">${originalIndex}</div>
+                <div>
+                  <div class="person-name">${escapeHtml(p.name)}</div>
+                  <span class="person-badge ${badgeClass}">${badgeText}</span>
+                </div>
+              </div>
+              <div class="person-amounts">
+                <div class="paid-amount">${paid} ₼ ödənib</div>
+                <div class="rem-amount">Qalıq: ${rem} ₼</div>
+              </div>
+            </div>
+
+            <div class="payment-grid">
+              <button class="pay-toggle ${p.dec25 ? 'paid' : ''}" onclick="togglePayment(${p.id}, 'dec25')">
+                <div class="pay-toggle-top">
+                  <span>Dekabr (İlkin)</span>
+                  <span>${p.dec25 ? '✅' : '⬜'}</span>
+                </div>
+                <div class="pay-toggle-amount">25 ₼</div>
+              </button>
+
+              <button class="pay-toggle ${p.dec40 ? 'paid' : ''}" onclick="togglePayment(${p.id}, 'dec40')">
+                <div class="pay-toggle-top">
+                  <span>Dekabr (Qalıq)</span>
+                  <span>${p.dec40 ? '✅' : '⬜'}</span>
+                </div>
+                <div class="pay-toggle-amount">40 ₼</div>
+              </button>
+
+              <button class="pay-toggle ${p.feb60 ? 'paid' : ''}" onclick="togglePayment(${p.id}, 'feb60')">
+                <div class="pay-toggle-top">
+                  <span>Fevral</span>
+                  <span>${p.feb60 ? '✅' : '⬜'}</span>
+                </div>
+                <div class="pay-toggle-amount">60 ₼</div>
+              </button>
+
+              <button class="pay-toggle ${p.mar60 ? 'paid' : ''}" onclick="togglePayment(${p.id}, 'mar60')">
+                <div class="pay-toggle-top">
+                  <span>Mart</span>
+                  <span>${p.mar60 ? '✅' : '⬜'}</span>
+                </div>
+                <div class="pay-toggle-amount">60 ₼</div>
+              </button>
+            </div>
+
+            <div class="person-footer">
+              <button class="btn-full-pay ${isFull ? 'is-full' : ''}" onclick="toggleFullPayment(${p.id})">
+                ${isFull ? '✓ Tam Ödənilib (Sıfırla)' : '⚡ Birdəfəlik Tam (185 ₼)'}
+              </button>
+              <button class="btn-delete" onclick="deletePerson(${p.id})">Sil</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // Modal handlers
+    function openAddModal() {
+      document.getElementById("newName").value = "";
+      document.getElementById("newInitialStatus").value = "none";
+      document.getElementById("addModal").classList.add("open");
+      setTimeout(() => document.getElementById("newName").focus(), 50);
+    }
+
+    function closeAddModal() {
+      document.getElementById("addModal").classList.remove("open");
+    }
+
+    function addPerson() {
+      const name = document.getElementById("newName").value.trim();
+      if (!name) {
+        alert("Zəhmət olmasa ad daxil edin.");
+        return;
+      }
+      const status = document.getElementById("newInitialStatus").value;
+      const maxId = people.reduce((m, p) => Math.max(m, p.id), 0);
+
+      const newPerson = {
+        id: maxId + 1,
+        name,
+        dec25: status === "dec25" || status === "dec65" || status === "full",
+        dec40: status === "dec65" || status === "full",
+        feb60: status === "full",
+        mar60: status === "full"
+      };
+
+      people.push(newPerson);
+      saveData();
+      closeAddModal();
+      render();
+      showToast(`${name} siyahıya əlavə olundu`);
+    }
+
+    // WhatsApp report
+    function copyWhatsAppReport() {
+      let totalCollected = 0;
+      let totalTarget = people.length * 185;
+      let decRemaining = 0;
+
+      const lines = people.map((p, idx) => {
+        const paid = getPersonPaid(p);
+        const rem = 185 - paid;
+        const decRem = getPersonDecRemaining(p);
+        totalCollected += paid;
+        decRemaining += decRem;
+
+        if (paid === 185) {
+          return `${idx + 1}. ${p.name} — ✅ Tam ödənilib (185 ₼)`;
+        } else if (paid > 0) {
+          const decNote = decRem > 0 ? ` | Dekabr qalığı: ${decRem} ₼` : ` | Dekabr tam`;
+          return `${idx + 1}. ${p.name} — 🟡 ${paid} ₼ ödənib (Qalıq: ${rem} ₼${decNote})`;
+        } else {
+          return `${idx + 1}. ${p.name} — 🔴 Ödənməyib (Qalıq: 185 ₼ | Dekabr: 65 ₼)`;
+        }
+      });
+
+      const report = [
+        `📊 *PUL YIĞIMI HESABATI*`,
+        `_(Dekabr: 65 ₼ | Fevral: 60 ₼ | Mart: 60 ₼ — Cəmi: 185 ₼)_`,
+        ``,
+        ...lines,
+        ``,
+        `💰 *Ümumi yığılan:* ${totalCollected} ₼ / ${totalTarget} ₼`,
+        `⏳ *Dekabr üzrə qalıq:* ${decRemaining} ₼`,
+        `📌 *Ümumi qalıq:* ${totalTarget - totalCollected} ₼`
+      ].join("\n");
+
+      document.getElementById("reportText").value = report;
+      document.getElementById("reportModal").classList.add("open");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(report).then(() => {
+          showToast("WhatsApp hesabatı kopyalandı!");
+        }).catch(() => {});
+      }
+    }
+
+    function copyReportAgain() {
+      const textarea = document.getElementById("reportText");
+      textarea.select();
+      document.execCommand("copy");
+      showToast("Kopyalandı!");
+    }
+
+    function closeReportModal() {
+      document.getElementById("reportModal").classList.remove("open");
+    }
+
+    // Backup & Restore
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(people, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pul_yigimi_yedek_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Yedək faylı yükləndi");
+    }
+
+    function triggerImport() {
+      document.getElementById("importFile").click();
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed)) {
+            people = parsed;
+            saveData();
+            render();
+            showToast("Məlumatlar bərpa olundu!");
+          } else {
+            alert("Yanlış fayl formatı.");
+          }
+        } catch {
+          alert("Fayl oxunmadı.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function resetToDefault() {
+      if (!confirm("Bütün dəyişikliklər silinib ilkin 14 nəfərlik siyahıya qaytarılsın?")) return;
+      people = JSON.parse(JSON.stringify(DEFAULT_PEOPLE));
+      saveData();
+      render();
+      showToast("İlkin siyahıya qaytarıldı");
+    }
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
